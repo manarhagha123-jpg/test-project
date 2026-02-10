@@ -1,0 +1,4 @@
+/* App-level reset — dark mode handled by PomodoroTimer */
+.App {
+  min-height: 100vh;
+}

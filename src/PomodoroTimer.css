@@ -1,0 +1,140 @@
+/* ── Neon accent tokens ── */
+:root {
+  --neon-cyan: #00f0ff;
+  --neon-pink: #ff2d95;
+  --neon-purple: #b14aed;
+  --bg-dark: #0d0d1a;
+  --bg-card: #14142b;
+  --text-primary: #e8e8f0;
+  --text-dim: #6b6b8d;
+  --glow-cyan: 0 0 20px rgba(0, 240, 255, 0.5), 0 0 60px rgba(0, 240, 255, 0.15);
+  --glow-pink: 0 0 20px rgba(255, 45, 149, 0.5), 0 0 60px rgba(255, 45, 149, 0.15);
+}
+
+/* ── Container ── */
+.pomodoro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+  background: var(--bg-dark);
+  color: var(--text-primary);
+}
+
+/* ── Title ── */
+.pomodoro__title {
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--neon-cyan);
+  text-shadow: var(--glow-cyan);
+  margin-bottom: 2.5rem;
+}
+
+/* ── Clock face ── */
+.pomodoro__clock {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  margin-bottom: 2.5rem;
+}
+
+.pomodoro__ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.pomodoro__ring-bg {
+  fill: none;
+  stroke: #1e1e3a;
+  stroke-width: 8;
+}
+
+.pomodoro__ring-progress {
+  fill: none;
+  stroke: url(#neonGrad);
+  stroke: var(--neon-cyan);
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.4s ease;
+  filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.6));
+}
+
+.pomodoro__time {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+}
+
+/* ── Controls ── */
+.pomodoro__controls {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.pomodoro__btn {
+  padding: 0.85rem 2.4rem;
+  border: 2px solid transparent;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  outline: none;
+}
+
+.pomodoro__btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Primary – Start / Pause */
+.pomodoro__btn--primary {
+  background: var(--neon-cyan);
+  color: var(--bg-dark);
+  border-color: var(--neon-cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+.pomodoro__btn--primary:hover:not(:disabled) {
+  background: transparent;
+  color: var(--neon-cyan);
+}
+
+.pomodoro__btn--primary.pomodoro__btn--active {
+  background: var(--neon-pink);
+  border-color: var(--neon-pink);
+  box-shadow: var(--glow-pink);
+  color: #fff;
+}
+
+.pomodoro__btn--primary.pomodoro__btn--active:hover:not(:disabled) {
+  background: transparent;
+  color: var(--neon-pink);
+}
+
+/* Secondary – Reset */
+.pomodoro__btn--secondary {
+  background: transparent;
+  color: var(--text-dim);
+  border-color: var(--text-dim);
+}
+
+.pomodoro__btn--secondary:hover {
+  color: var(--neon-purple);
+  border-color: var(--neon-purple);
+  box-shadow: 0 0 14px rgba(177, 74, 237, 0.35);
+}
